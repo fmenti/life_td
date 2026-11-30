@@ -303,6 +303,7 @@ STAR_BASIC_PARAMETERS = [
 
 STAR_BASIC_BEST_PARAMETER_GROUPS = [
     "coo",
+    "pm",
     "plx",
     "dist_st",
     "coo_gal",
