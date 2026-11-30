@@ -413,12 +413,20 @@ def expanding_helpertable_stars(
     stars["sptype_string"][stars["sptype_string"] == ""].mask = [
         True for _ in range(len(stars[stars["sptype_string"] == ""]))
     ]
+    #stars["pm_err_angle"].fill_value = 1e+20
+    #stars = replace_value(stars, "pm_err_angle", 16959, stars["pm_err_angle"].fill_value)
+
+    stars["pm_err_angle"][stars["pm_err_angle"] == 16959].mask = [
+        True for _ in range(len(stars[stars["pm_err_angle"] == 16959]))
+    ]
 
     # Handle parallax, sptectral type and coordinate references:
     # fill empty with provider bibcode where value set.
+    refcolumns = ["plx_ref", "coo_ref","sptype_ref"] + mag_columns[1]
+    value_columns = ["plx_value", "coo_ra","sptype_string"] + mag_columns[0]
     for colname, colval in zip(
-        ["plx_ref", "coo_ref","sptype_ref"]+ mag_columns[1],
-        ["plx_value", "coo_ra","sptype_string"]+ mag_columns[0],
+        refcolumns,
+        value_columns,
     ):
         stars[colname] = MaskedColumn(stars[colname])
         mask_has_val = np.where((~stars[colval].mask))
